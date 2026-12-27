@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I3C Deep Dive — MIPI I3C Basic v1.2, Non-HCI RTL &amp; HCI v1.2</title>
+  <meta name="description" content="Interactive engineering platform for MIPI I3C Basic v1.2, Non-HCI SystemVerilog RTL design, and MIPI I3C HCI v1.2: bit-level waveforms, DAA/IBI/HDR-DDR/DMA ring simulators, descriptor &amp; register explorers, 12 graded RTL labs, and full v1.2 spec reference chapters.">
+  <meta property="og:title" content="I3C Deep Dive v1.2 — MIPI I3C Basic, Non-HCI RTL &amp; HCI Learning Platform">
+  <meta property="og:description" content="Interactive course, waveform &amp; protocol simulators, descriptor/register explorers, and 635-section companion to MIPI I3C Basic v1.2 and MIPI I3C HCI v1.2.">
+  <meta property="og:type" content="website">
+  <meta name="claude:search" content="An interactive course and full specification companion on MIPI I3C Basic v1.2 and MIPI I3C HCI v1.2. Explore bit-level SCL/SDA and HDR-DDR waveforms, run ENTDAA, IBI, Target Reset, PIO queue, DMA ring bundle, and IBI credit-counting simulators, inspect all CCCs and HCI v1.2 registers/extended capabilities, and study verified SystemVerilog RTL for non-HCI and HCI controllers and targets.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232454cc'/%3E%3Ctext x='32' y='41' font-family='monospace' font-weight='700' font-size='26' text-anchor='middle' fill='%23fff'%3EI3C%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <button id="navToggle" class="icon-btn" type="button" aria-label="Toggle sidebar navigation" title="Toggle sidebar ( [ )">☰</button>
+    <a href="#intro" class="brand" id="brandLink">
+      <span class="brand-mark" aria-hidden="true">I3C</span>
+      <span class="brand-text">Deep Dive <span class="ver-badge">v1.2</span></span>
+    </a>
+
+    <nav class="top-tracks" id="topTracks" aria-label="Primary tracks">
+      <button type="button" class="top-track-btn" data-track="course" id="topTrackCourse">Interactive Course</button>
+      <button type="button" class="top-track-btn" data-track="basic" id="topTrackBasic">Basic v1.2 Book</button>
+      <button type="button" class="top-track-btn" data-track="hci" id="topTrackHci">HCI v1.2 Book</button>
+      <a href="#coverage" class="top-track-link" id="topCoverageLink">Spec Map</a>
+    </nav>
+
+    <div class="spacer"></div>
+
+    <button id="searchBtn" class="search-trigger" type="button" aria-label="Search lessons, specs, CCCs, and registers">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <span class="search-label">Search topics, §spec, CCCs, regs…</span>
+      <kbd class="kbd">/</kbd>
+    </button>
+
+    <div class="progress-pill" id="progressPill" title="Completed lessons &amp; chapters">
+      <div class="progress-mini-bar"><i id="progressFill"></i></div>
+      <span id="progressText" class="progress-text">0/0</span>
+    </div>
+
+    <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">◐</button>
+  </header>
+
+  <div class="layout" id="appLayout">
+    <div id="navBackdrop" class="nav-backdrop" aria-hidden="true"></div>
+    <nav id="nav" class="nav" aria-label="Lessons and textbook chapters"></nav>
+
+    <div class="workspace">
+      <main id="main" class="main" tabindex="-1"></main>
+      <aside id="tocRail" class="toc-rail" aria-label="On this page"></aside>
+    </div>
+  </div>
+
+  <div id="searchModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Search platform">
+    <div class="search-dialog">
+      <div class="search-head">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search lessons, I3C Basic v1.2 §, HCI v1.2 §, CCC codes (e.g. 0x95, RSTACT), registers…" autocomplete="off" spellcheck="false">
+        <button id="searchClose" type="button" class="icon-btn" aria-label="Close search">✕</button>
+      </div>
+      <div class="search-filters" id="searchFilters">
+        <button type="button" class="sf-btn active" data-sf="all">All</button>
+        <button type="button" class="sf-btn" data-sf="lesson">Interactive Lessons</button>
+        <button type="button" class="sf-btn" data-sf="basic">Basic v1.2 §</button>
+        <button type="button" class="sf-btn" data-sf="hci">HCI v1.2 §</button>
+        <button type="button" class="sf-btn" data-sf="ref">CCCs &amp; Registers</button>
+      </div>
+      <div id="searchResults" class="search-results" role="listbox"></div>
+      <div class="search-foot">
+        <span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> navigate</span>
+        <span><kbd class="kbd">Enter</kbd> open</span>
+        <span><kbd class="kbd">Esc</kbd> close</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
